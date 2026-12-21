@@ -1,0 +1,72 @@
+
+select 
+'INSERT INTO [dbo].[Resaneh]
+           ([GUID]
+           ,[Title]
+           ,[Gkey]
+           ,[Path]
+           ,[Parent]
+           ,[Level]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]
+           ,[Code]
+           ,[MaxAgahiDays]
+           ,[ModirAgahi]
+           ,[ModirPakhsh]
+           ,[ModirShabake]
+           ,[PakhshType_InfoGUID]
+           ,[UrlLogo]
+           ,[VaznShabake]
+           ,[CloseTimeGUID]
+           ,[TimeMinute]
+           ,[Time])
+     VALUES
+           (newid()
+           ,N''' || T1427_TITLE || '''
+           ,' || cast(T1427_CODE as varchar(20)) || '
+           ,''' || case when T1427_NETWORK_KIND = 1 then '/1/' 
+                        when T1427_NETWORK_KIND = 2 then '/2/' 
+                        when T1427_NETWORK_KIND = 3 then '/3/' 
+                        end || cast(T1427_CODE as varchar(20)) || '/''
+           ,''' || case when T1427_NETWORK_KIND = 1 then 'dfbf5543-4e49-456a-9e7c-7a0212f1b703' 
+                        when T1427_NETWORK_KIND = 2 then '9d88e820-cd08-4f6b-8219-4cc5ab0fe6f5' 
+                        when T1427_NETWORK_KIND = 3 then '74884f24-d3e5-4cc3-b976-762b93c82d1f' 
+                        end || '''
+           ,2
+           , ''2026-08-31''
+           , ''' || T1427_CODE || '''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-31''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0
+           ,' || cast(T1427_CODE as varchar(20)) || '
+           ,' ||  case when T1427_MAXIMUM_TIME is null then 'NULL' else cast(T1427_MAXIMUM_TIME as varchar(20)) end || '
+           ,N''' || T1427_RELATION_BIZ || '''
+           ,N''' || T1427_CHANEL_BOSS  || '''
+           ,N''' || T1427_NETWORK_BOSS || '''
+           ,''' || case when T1427_PAKHSH_TYPE = 1 then '4B932C88-90EB-462E-ABFB-00CA515DFE07'
+                      when T1427_PAKHSH_TYPE = 2 then '2246759A-5B94-4D24-A20C-28C3DA43E65B'
+                      when T1427_PAKHSH_TYPE = 3 then '439555E7-47D4-4292-B4C3-64B344FFF7BE'
+                      when T1427_PAKHSH_TYPE = 4 then '7AD5F35E-FA30-4D7E-889F-411A7CB4D428'
+                      when T1427_PAKHSH_TYPE = 5 then 'FD0048A6-C5F6-4054-B92F-70020F7725D3'
+                  end || '''
+           ,''''
+           ,' || case when T1427_WEIGHT is null then '0' else cast(T1427_WEIGHT as varchar(20)) end || '
+           ,''E66A9FC7-5DCA-4C6B-9BBE-3E0F7120199B''
+           ,NULL
+           ,NULL)'
+from p041.ent_1427

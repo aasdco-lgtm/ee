@@ -1,0 +1,37 @@
+select * from z.bent_301
+where ent_T301_head = -10
+
+
+
+select
+'INSERT INTO [dbo].[MainAccount]
+           ([Id]
+           ,[Name]
+           ,[Code]
+           ,[OrganizationId]
+           ,[Cdate]
+           ,[Cuserid]
+           ,[Cclient]
+           ,[Mdate]
+           ,[Muserid]
+           ,[Mclient]
+           ,[Ddate]
+           ,[Duserid]
+           ,[Dclient])
+           values (
+            newid()
+           ,N''' || T301_title  || '''
+           ,''' || cast(t301_head as varchar(100)) || '''
+           ,''EBD2F56E-FF04-41F8-B323-7EBD74404BB2''
+           ,0
+           , ''E50B7CE1-35A5-4059-95F1-C94CD1F5D1CB''
+           , N''کانورت داده''
+           , NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL)'
+from z.bent_301
+where ent_T301_head = -10
+           

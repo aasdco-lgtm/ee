@@ -1,0 +1,24 @@
+select 
+'INSERT INTO [dbo].[AccountDetailGroup]
+           ([Id],[Name],[Code],[Cdate],[Cuserid],[Cclient],[Mdate],[Muserid],[Mclient],[Ddate],[Duserid],[Dclient],[OrgLocationId],[ParentId])',
+'Values (
+newid(),
+N''' || T301_Title || ''',
+''' || t301_Head || '''
+ ,0
+           , ''E50B7CE1-35A5-4059-95F1-C94CD1F5D1CB''
+           , N''کانورت داده''
+           , NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,''EBD2F56E-FF04-41F8-B323-7EBD74404BB2''
+           ,(select id from AccountDetailGroup where code = ''' || ENT_T301_HEAD || '''))'           
+           
+from z.bent_301
+where ENT_T301_Head in (select 
+T301_HEAD
+from z.bent_301
+where ent_T301_head = 0)

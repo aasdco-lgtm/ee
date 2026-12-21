@@ -1,0 +1,46 @@
+select res from
+(
+select 
+'INSERT INTO [dbo].[Box]
+           ([GUID],[ResanehGUID],[Date],[StartTime],[Barchasb],[BarnameGUID],[StatusGUID],[Created],[ConvertID],[CreatedBy],[CreatedByIP]
+           ,[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[BarnameTypePazireshInfoGUID]
+           ,[ManePakhsh],[StatusBeforeTagvimGUID],[TagvimManePaziresh],[BarnameBarchasbGUID])
+Values (
+            newid()
+           ,(select guid from Resaneh where ConvertID = (''' || T1427_code || '''))
+           ,ASD_IdentityServer.dbo.ShamsitoMiladi(''' || prog_DATE || ''')
+           ,''' || TO_CHAR(BEGIN_TIME, 'HH24:MI') || '''
+           ,N''' || T1426_DESC || '''
+           ,(select guid from barname where ConvertID = (''' || T1449_ser || '''))
+           ,''E12E452F-DA02-4427-A035-78152900C2C7''
+           , ''2026-08-09''
+           , ''' || cast(prog_ser as varchar(30)) || '''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-09''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0
+           ,NULL
+           ,' || T1426_FLAG || '
+           ,NULL
+           ,0
+           ,(select top(1)guid from [BarnameBarchasb] where [Name] = N''' || T1426_Desc || ''' and [BarnameGUID] = (select guid from barname where ConvertID = (''' || T1449_ser || ''')) )
+           )
+           ' as res,
+           ROW_number() over (order by prog_ser) as rn
+from p041.ENT_1426
+
+UNION ALL
+select ' 
+GO
+'
+, Level * 5000
+from dual 
+connect by level <= 4
+) order by rn
+
+--select * from p041.ENT_1426 order by prog_ser 

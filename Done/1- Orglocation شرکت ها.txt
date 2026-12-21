@@ -1,0 +1,64 @@
+select 
+
+N'INSERT INTO [dbo].[OrgLocation]
+           ([GUID]
+           ,[Name]
+           ,[POrgLocationGUID]
+           ,[OrglocationTypeGUID]
+           ,[Address]
+           ,[Tell]
+           ,[Fax]
+           ,[Email]
+           ,[Url]
+           ,[OrglocationCode]
+           ,[Gkey]
+           ,[Path]
+           ,[Level]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]) 
+           select  GUID = newID(),
+           Name =N''' ||  
+           case when t301_type = 1 then t301_family else t301_name || ' ' || t301_Family end
+           || ''' ,POrgLocationGUID = ''EBD2F56E-FF04-41F8-B323-7EBD74404BB2''
+           ,OrglocationTypeGUID = ''' ||
+           case when substr(cast(t301_head as varchar(20)),1, 4) = '-303' then '3F56A986-AA35-4127-B5C3-23815BD4368B'
+           else '5A8E584D-1CD3-4517-BC90-93F522D79451'
+           end
+           || '''
+           ,Address = N'''' 
+           ,Tell = ''''
+           ,Fax = ''''
+           ,Email = ''''
+           ,Url = ''''
+           ,OrglocationCode = 0
+           ,Gkey = (select max(gkey) from OrgLocation) + 1
+           ,Path = ''/1/'' + cast(((select max(gkey) from OrgLocation) + 1) as nvarchar(10)) + ''/''
+           ,Level = 2
+           ,Created = ''2026-08-09''
+           ,ConvertID = ' || cast(T301_p_CD as varchar(20))
+           || ',CreatedBy = ''00000000-0000-0000-0000-000000000000''
+           ,CreatedByIP = ''DATA CONVERT''
+           ,LastModified = ''2026-08-09''
+           ,LastModifiedBy = ''00000000-0000-0000-0000-000000000000''
+           ,LastModifiedByIP = ''DATA CONVERT''
+           ,Deleted = NULL
+           ,DeletedBy = NULL
+           ,DeletedByIP = NULL
+           ,IsDelete = 0
+           where not exists (select 1 from orglocation where orglocationtypeguid <> ''3F56A986-AA35-4127-B5C3-23815BD4368B'' and convertid =' ||
+           cast(T301_p_CD as varchar(20)) ||
+           ')
+           ' as Query
+from z.NENT_301
+where substr(cast(t301_head as varchar(20)),1, 4) = '-303' or  substr(cast(t301_head as varchar(20)),1, 4) = '-302'
+--order by t301_head
+

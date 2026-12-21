@@ -1,0 +1,40 @@
+
+select 
+'
+INSERT INTO [dbo].[AccountDetail]
+           ([Id],[Name],[SubAccountId],[Code],[PureCode],[Cdate],[Cuserid],[Cclient],[Mdate],[Muserid],[Mclient],[Ddate],[Duserid]
+           ,[Dclient],[DaClient],[DaUserid]           ,[Dadate],[AccountDetailGroupId],[Level],[ParentId])',
+'values (
+            newid()
+           ,N''' || T301_Title || '''
+           ,NULL
+           ,''' || T301_HEAD_T || '''
+           ,''' || T301_HEAD_T || '''
+           ,0
+            , ''E50B7CE1-35A5-4059-95F1-C94CD1F5D1CB''
+           , N''کانورت داده''
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,(select id from AccountDetailGroup where code = ''' || ENT_T301_HEAD || ''')
+           ,4
+           ,NULL
+)'
+
+
+from z.bent_301
+where ENT_T301_Head in (
+select 
+t301_Head
+from z.bent_301
+where ENT_T301_Head in (select 
+T301_HEAD
+from z.bent_301
+where ent_T301_head = 0))
+and not exists (select 1 from  z.bent_301 B where B.ENT_T301_Head = bent_301.t301_Head)

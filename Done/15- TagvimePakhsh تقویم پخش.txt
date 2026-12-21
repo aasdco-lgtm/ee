@@ -1,0 +1,73 @@
+WITH numbered_data AS (
+    SELECT
+        t1449_SER,
+        PROG_DATE,
+        ROW_NUMBER() OVER (
+            PARTITION BY T1449_Ser
+            ORDER BY Prog_date
+        ) AS rn
+    FROM p041.ENT_1426
+),
+grouped_data AS (
+    SELECT
+        T1449_SER,
+        Prog_date,
+        prog_date - rn AS grp
+    FROM numbered_data
+)
+
+select 
+'INSERT INTO [dbo].[TagvimPakhsh]
+           ([GUID]
+           ,[StartDate]
+           ,[EndDate]
+           ,[StartTime]
+           ,[BarnameGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]
+           ,[EndTime])
+           values (
+           newid()
+           ,ASD_IdentityServer.dbo.ShamsitoMiladi(''' || T.FROMm || ''')
+           ,ASD_IdentityServer.dbo.ShamsitoMiladi(''' || T.TOo || ''')
+           , ''' || (select TO_CHAR(min(b.BEGIN_TIME), 'HH24:MI') from p041.ENT_1426 b where b.t1449_ser = T.T1449_SER and b.Prog_Date >= T.Fromm and b.PROG_DATE <= T.Too) || '''
+           ,(select guid from barname where ConvertID = (''' || T.T1449_ser || '''))
+           , ''2026-08-09''
+           , ''' || cast(T.T1449_SER as varchar(30)) || '''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-09''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , ''' || (select RTRIM(XMLAGG(XMLELEMENT(e, b.PROG_DAY || ',') 
+           order by b.PROG_DAY).EXTRACT('//text()').GETCLOBVAL(),',') 
+           from p041.ENT_1426 b where b.t1449_ser = T.T1449_SER and b.Prog_Date >= T.Fromm and b.PROG_DATE <= T.Too) || '''
+           , 0
+           , NULL
+           )'
+           from (
+SELECT
+    T1449_SER,
+    MIN(Prog_date) AS FROMm,
+    MAX(Prog_date) AS TOo
+FROM grouped_data G
+GROUP BY T1449_SER, grp
+) T
+ORDER BY T1449_SER, MIN(Fromm);
+
+
+
+--select * from p041.ENT_1426
+
+

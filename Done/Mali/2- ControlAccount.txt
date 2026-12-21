@@ -1,0 +1,41 @@
+
+select 
+
+'
+INSERT INTO [dbo].[ControlAccount]
+           ([Id]
+           ,[Name]
+           ,[MainAccountId]
+           ,[Code]
+           ,[PureCode]
+           ,[Cdate]
+           ,[Cuserid]
+           ,[Cclient]
+           ,[Mdate]
+           ,[Muserid]
+           ,[Mclient]
+           ,[Ddate]
+           ,[Duserid]
+           ,[Dclient])
+            values (
+            newid()
+           ,N''' || T301_title  || '''
+           ,(select id from mainAccount where Code = ''' || ent_T301_head || ''')
+           ,''' || cast(t301_head as varchar(100)) || '''
+           ,''' || cast(t301_head as varchar(100)) || '''
+           ,0
+           , ''E50B7CE1-35A5-4059-95F1-C94CD1F5D1CB''
+           , N''کانورت داده''
+           , NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL
+           ,NULL)
+'
+
+from z.bent_301
+where ent_T301_head in (
+select t301_head from z.bent_301
+where ent_T301_head = -10
+)

@@ -1,0 +1,39 @@
+
+
+select '
+INSERT INTO [dbo].[AgahiModelResaneh]
+           ([GUID]
+           ,[ResanehGUID]
+           ,[AgahiModelGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,''' || case when Resaneh = 1 then 'dfbf5543-4e49-456a-9e7c-7a0212f1b703' 
+                        when Resaneh = 2 then '9d88e820-cd08-4f6b-8219-4cc5ab0fe6f5' 
+                        when Resaneh = 3 then '74884f24-d3e5-4cc3-b976-762b93c82d1f' 
+                        end || '''
+           ,(select Guid from AgahiModel where ConvertID = ''' || T1451_ser || ''')
+            , ''2026-08-31''
+           , ''''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-31''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0)'
+from  (select 
+distinct Resaneh, T1451_ser
+from ent_1453_09) T          

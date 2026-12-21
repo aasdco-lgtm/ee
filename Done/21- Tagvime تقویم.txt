@@ -1,0 +1,49 @@
+select 
+'
+INSERT INTO [dbo].[Tagvime]
+           ([GUID]
+           ,[Date]
+           ,[Descr]
+           ,[TatilType_PazireshInfoGuid]
+           ,[StatusDate_PazireshInfoGuid]
+           ,[ManePazireshTime]
+           ,[ManePakhsh_Az]
+           ,[ManePakhsh_Ta]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+Values(
+newid()
+           ,ASD_IdentityServer.dbo.ShamsitoMiladi(''' || T1020_DATE || ''')
+           ,' || (case when T1020_DESC is null then 'NULL' else  'N''' || T1020_DESC || '''' end ) || '
+           ,' || (case  when T1020_H_FLAG = 2 then '''5ED5BB0C-759D-4762-8EEC-5C545C08339A'''
+                        when T1020_H_FLAG = 3 then '''66F6CE1F-B969-4A2A-85DD-6B96FE772CFD'''
+                        when T1020_H_FLAG = 1 then '''085E8F66-942A-4972-9E32-80F2E878F7BA'''
+                        else ''
+                    end ) || '
+           ,' || case when T1020_az is null then '''498C58FF-5A4A-40B9-AEEF-0D0BDD0E735F''' else '''C092C14C-A378-4CA6-8DBA-786233502E4D''' end   || '
+           ,' ||  case when T1020_az is null then 'NULL' else  '''' || TO_CHAR(T1020_az, 'HH24:MI')  || '''' end || '
+           ,' || case when nop_az is null then 'NULL' else  '''' || TO_CHAR(nop_az, 'HH24:MI')  || '''' end || '
+           ,' || case when T1020_ta is null then 'NULL' else  '''' || TO_CHAR(T1020_ta, 'HH24:MI')  || '''' end || '
+           , ''2026-08-09''
+           , ''' || cast(T1020_DATE as varchar(30)) || '''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-09''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0
+)           '
+
+from nent_1020

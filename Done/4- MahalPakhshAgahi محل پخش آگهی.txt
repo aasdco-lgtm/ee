@@ -1,0 +1,72 @@
+USE [IRIB_Contract]
+GO
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'قبل از',1,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'بین برنامه رادیویی',2,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'بین برنامه تلویزیونی',3,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'بعد از',4,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'ابتدا',5,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'انتها',6,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'زیرنویس',9,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'حک آرم',10,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',1)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'ادامه',12,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'آرم مشارکتی',13,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',1)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'وسط زمین',14,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'انتهای نیمه اول',15,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'انتهای نیمه دوم',16,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'کنار دروازه',17,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'بیلبرد اطراف زمین',18,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'زاویه دید بازیکن',19,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+INSERT INTO [dbo].[MahalPakhshAgahi]
+           ([GUID],[Name],[Gkey],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[SortPazireshInfoGUID],[IsArmAgahi])
+     VALUES(newid(),N'وسط زمین چشم انداز',20,'2026-08-31',1,'00000000-0000-0000-0000-000000000000','DATA CONVERT','2026-08-31','00000000-0000-0000-0000-000000000000','DATA CONVERT',NULL,NULL,NULL,0,'19071FAA-7C12-45DF-9D1B-028180276A68',0)
+
+

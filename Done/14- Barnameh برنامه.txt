@@ -1,0 +1,39 @@
+select  
+
+'INSERT INTO [dbo].[Barname]
+           ([GUID]
+           ,[ResanehGUID]
+           ,[GroohBarnameGUID]
+           ,[Time]
+           ,[Name]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])'
+           ,
+           'VALUES
+           (newid()
+           ,(select guid from Resaneh where ConvertID = (''' || T1427_code || '''))
+           ,(select guid from GroohBarname where ConvertID = (''' || T1449_Group || '''))
+           ,' || case when T1449_BOX_TIME is null then '0' else cast(T1449_BOX_TIME  as varchar(10)) end  || '
+           ,N''' || T1449_Name || '''
+           , ''2026-08-09''
+           , ''' || cast(T1449_SER as varchar(30)) || '''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-09''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0)
+'
+from p041.ent_1449

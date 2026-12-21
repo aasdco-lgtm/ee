@@ -1,0 +1,35 @@
+
+select 
+'INSERT INTO [dbo].[AgahiModelMahal]
+           ([GUID]
+           ,[AgahiModelGUID]
+           ,[MahalPakhshAgahiGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,(select GUID from AgahiModel where ConvertID = ''' || T1451_SER || ''')
+           ,(select GUID from MahalPakhshAgahi where gkey = ' || T1453_SER || ')
+           , ''2026-08-31''
+           , ''''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-31''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0)'
+from p041.ENT_1453   
+
+

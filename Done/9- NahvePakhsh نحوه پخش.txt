@@ -1,0 +1,44 @@
+select 
+'INSERT INTO [dbo].[NahvePakhsh]
+           ([GUID]
+           ,[Name]
+           ,[ResanehGUID]
+           ,[PazireshInfoGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]
+           ,[Deactivated]
+           ,[DeactivatedBy]
+           ,[DeactivatedByIP]
+           ,[IsDeactivated])
+     VALUES
+           (newid()
+           ,N''' || T1461_DESC || '''
+           ,''' || case when T1461_TYPE = 1 then 'DFBF5543-4E49-456A-9E7C-7A0212F1B703'  
+                        when T1461_TYPE = 2 then '9D88E820-CD08-4F6B-8219-4CC5AB0FE6F5'
+           else '74884F24-D3E5-4CC3-B976-762B93C82D1F' end || '''
+           ,''' || case when T1461_T = 0 then 'D0324CF9-5B4C-4E7E-AAF9-1440037B9062' else 'E66A9FC7-5DCA-4C6B-9BBE-3E0F7120199B' end || '''
+           ,''2026-08-31''
+           ,' || cast(T1461_code as varchar(30))
+           || ',''00000000-0000-0000-0000-000000000000''
+           ,''DATA CONVERT''
+           ,''2026-08-31''
+           ,''00000000-0000-0000-0000-000000000000''
+           ,''DATA CONVERT''
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)'
+           from ENT_1461

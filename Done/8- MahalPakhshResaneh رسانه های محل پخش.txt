@@ -1,0 +1,38 @@
+USE [IRIB_Contract]
+GO
+
+INSERT INTO [dbo].[MahalPakhshResaneh]
+           ([GUID]
+           ,[MahalPakhshAgahiGUID]
+           ,[ResanehGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+
+select
+[GUID] = newid()
+           ,[MahalPakhshAgahiGUID] = T.MahalPakhshAgahiGUID
+           ,[ResanehGUID] = T.ResanehGUID
+           ,'2026-08-31'
+		   ,1
+		   ,'00000000-0000-0000-0000-000000000000'
+		   ,'DATA CONVERT'
+		   ,'2026-08-31'
+		   ,'00000000-0000-0000-0000-000000000000'
+		   ,'DATA CONVERT'
+		   ,NULL,NULL,NULL,0
+		   from 
+(
+select distinct Amm.MahalPakhshAgahiGUID, AMR.ResanehGUID
+from AgahiModelMahal AMM
+join AgahiModel AM on AM.GUID = amm.AgahiModelGUID
+JOIN AgahiModelResaneh AMR on amr.AgahiModelGUID = am.GUID
+) T

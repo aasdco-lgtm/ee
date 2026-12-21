@@ -1,0 +1,29 @@
+select
+
+'INSERT INTO [dbo].[AgahiBox]([GUID],[BoxGUID],[Barchasb],[StartTime],[MahalPakhshAgahiGUID],[Created],[ConvertID],[CreatedBy],[CreatedByIP]
+           ,[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete],[Time],[Deactivated]
+           ,[DeactivatedBy],[DeactivatedByIP],[IsDeactivated],[BoxClosed],[ManePaziresh],[PakhshDate],[AgahiBoxCode])
+values(',
+'
+newid()
+,(select GUID from box where ConvertId = ''' || PROG_SER || ''')
+,N''' || T1425_LABLE  || '''
+,''' || TO_CHAR(B_TIME, 'HH24:MI') || '''
+,(select GUID from MahalPakhshAgahi where gkey = ' || T1453_SER || ')
+,''2026-08-09''
+, ''' || cast(SOX_SER as varchar(30)) || '''
+, ''00000000-0000-0000-0000-000000000000''
+, ''DATA CONVERT''
+, ''2026-08-09''
+, ''00000000-0000-0000-0000-000000000000''
+, ''DATA CONVERT''
+, NULL, NULL, NULL, 0
+,' || case when MAXIMUM_TIME is NULL then 'NULL' else cast(MAXIMUM_TIME as varchar(50)) end || '
+,NULL,NULL,NULL,0,1,0
+,ASD_IdentityServer.dbo.ShamsitoMiladi(''' || PROG_DATE_1425 || ''')
+,N''' || SOX_SER || '''
+)'
+from p041.ent_1425
+
+
+--select * from p041.ent_1425

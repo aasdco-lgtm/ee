@@ -1,0 +1,41 @@
+
+select * from p041.ENT_1451
+
+select 
+'INSERT INTO [dbo].[AgahiModel]
+           ([GUID]
+           ,[Name]
+           ,[MinTime]
+           ,[MaxTime]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]
+           ,[Gkey]
+           ,[IsFixed])
+     VALUES
+           (newid()
+           ,N''' || T1451_Type_AGAHI || '''
+           ,' || cast(( case when T1451_MIN is null then 0 else T1451_MIN end) as varchar(20)) || '
+           ,' || cast(( case when T1451_MAX is null then 0 else T1451_MAX end) as varchar(20)) || '
+           , ''2026-08-31''
+           , ' || cast(t1451_Ser as varchar(30))
+           || ', ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-31''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0
+           ,' || cast(t1451_Ser as varchar(30))  || '
+           ,0)'
+from p041.ENT_1451           

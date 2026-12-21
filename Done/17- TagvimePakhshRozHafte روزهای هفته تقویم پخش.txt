@@ -1,0 +1,8 @@
+select 
+
+(select string_agg(v, ';') from (select distinct N'
+INSERT INTO [dbo].[TagvimPakhshRozHafteh]([GUID],[TagvimPakhshGUID],[RozHafteh],[Created],[ConvertID],[CreatedBy],[CreatedByIP],[LastModified],[LastModifiedBy],[LastModifiedByIP],[Deleted],[DeletedBy],[DeletedByIP],[IsDelete])
+     VALUES
+           (newid(),''' + cast(GUID as nvarchar(50)) + ''',' + Value + ',''#Cd'',''' + ConvertID + ''',''#CBy'',''#CIP'',''#Cd'',''#CBy'',''#CIP'',NULL,NULL,NULL,0)' v from string_split(DeletedByIP, ',')) T)
+,* from TagvimPakhsh
+where len(DeletedByIP) = 13

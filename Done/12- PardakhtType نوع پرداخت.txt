@@ -1,0 +1,251 @@
+USE [IRIB_Contract]
+GO
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'چک'
+           ,0
+           ,'2026-09-15'
+           ,'0'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'تمام تهاتر'
+           ,1
+           ,'2026-09-15'
+           ,'1'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'تهاتر - نقد'
+           ,2
+           ,'2026-09-15'
+           ,'2'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'نقدی'
+           ,3
+           ,'2026-09-15'
+           ,'3'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'ضمانت نامه بانکی'
+           ,4
+           ,'2026-09-15'
+           ,'5'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'صورتحسابی'
+           ,5
+           ,'2026-09-15'
+           ,'5'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'نیمه نقدی'
+           ,6
+           ,'2026-09-15'
+           ,'6'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+
+INSERT INTO [dbo].[PardakhtType]
+           ([GUID]
+           ,[Name]
+           ,[Gkey]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,N'رایگان'
+           ,11
+           ,'2026-09-15'
+           ,'11'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,'2026-09-15'
+           ,'00000000-0000-0000-0000-000000000000'
+           ,'CONVERT DATA'
+           ,NULL
+           ,NULL
+           ,NULL
+           ,0)
+

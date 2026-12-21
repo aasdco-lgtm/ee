@@ -1,0 +1,14 @@
+WITH CTE_Duplicates AS (
+    SELECT 
+        IsDelete,
+        ROW_NUMBER() OVER (
+            PARTITION BY AgahiBoxCode, PakhshDate , boxguid ,starttime
+			, MahalPakhshAgahiGUID
+            ORDER BY Created DESC, GUID , CreatedByIP
+        ) AS rn
+    FROM  IRIB_Contract.dbo.AgahiBox
+    WHERE IsDelete = 0
+)
+delete CTE_Duplicates
+ 
+WHERE rn > 1 ;

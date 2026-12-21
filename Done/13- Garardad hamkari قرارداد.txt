@@ -1,0 +1,83 @@
+
+
+select 
+'
+IIselect 
+            NEWID()
+           ,[OrgSahebGUID] = (select guid from ASD_IdentityServer..orglocation where convertid = ''' || (select C.T301_p_CD as n from z.NENT_301  C where C.t301_head = b.T802_COde and rowNUM <= 1) || ''') 
+           ,[OrgHamkarGUID] = (select guid from ASD_IdentityServer..orglocation where convertid = ''' || (select C.T301_p_CD as n from z.NENT_301  C where C.t301_head = b.T301_HEAD and rowNUM <= 1) || ''')
+           ,[Name] = N''' || b.T805_DESC || '''
+           ,[Budge] = ' || cast(b.T805_LIM as varchar(20)) || '
+           ,[ShomarehGarardad] = N''' || b.T805_NO || '''
+           ,[StartDate] = ASD_IdentityServer.dbo.ShamsitoMiladi(''' || b.T805_AZ || ''')
+           ,[EndDate] = ASD_IdentityServer.dbo.ShamsitoMiladi(''' || b.T805_TA || ''')
+           ,[StatusGUID] = ''979FB9FF-3B57-4042-B1EA-B10C9DDABFD4''
+           ,[ResanehGUID] = (select resanehGUID from nahvePakhsh where convertid = ''' || b.T1461_CODE || ''')
+           ,[GarardadTypeGUID] = ' || case 
+                                            when b.T805_mahiat = 28 then '''522C2EE5-C191-47D1-BA06-D6BAC3893465''' 
+                                            when b.T805_mahiat = 26 then '''18BF08EA-FC90-4E46-9153-52AEA61382E9''' else 'NULL' 
+                                            end || '
+           ,[Descr] = N''' || case when b.T805_COMMENT is null then '' else b.T805_COMMENT end || '''
+           ,[PardakhtTypeGUID] = ' || case when b.T805_PARDAKHT_TYPE = 0 then '''0241DDAF-9A29-48C4-870D-321AC0D8C2C5'''
+                                             when b.T805_PARDAKHT_TYPE = 1 then '''0D38D7CB-FD25-44E3-A0F2-CAB301C3EDEE''' 
+                                             when b.T805_PARDAKHT_TYPE = 2 then '''A1F42437-7EE8-4076-8D56-315AF6A8045A''' 
+                                             when b.T805_PARDAKHT_TYPE = 3 then '''8E1693CC-8A44-413C-B9AD-C89B7D111072''' 
+                                             when b.T805_PARDAKHT_TYPE = 4 then '''A9639BB0-E40F-44FC-9E9D-789A55B90DB3'''
+                                             when b.T805_PARDAKHT_TYPE = 5 then '''ED24EA8B-5318-4DD6-8094-835BE8BC1433''' 
+                                             when b.T805_PARDAKHT_TYPE = 6 then '''CF059438-70C2-4E7A-9E92-6DEFCD5DFAE9''' 
+                                             when b.T805_PARDAKHT_TYPE = 11 then '''D1950C2D-A048-4584-B114-34D7AC765E9D''' 
+                                             when b.T805_PARDAKHT_TYPE is NULL then 'NULL'
+                                             end 
+                                             || '
+           ,[DoTarafeh] = ' || case when A.DOTAREFEH = 1 then '1' else '0' end || '
+           ,[TipGarardadGUID] = ' || case 
+                                             when b.T805_HOLDING is not null then '''EE933920-DB92-4CBB-A369-04F47ED32D66'''
+                                             when b.T805_MAHIAT = 26 then '''3B6BBA3E-696C-47FA-8BC9-F48FFA701DEA'''
+                                             when A.DOTAREFEH = 1 then '''9D44CF7F-78E3-4B09-9276-40595CB2F0AA'''
+                                             when A.DOTAREFEH = 0 then '''F18CC18B-2E9E-42AC-AE9D-045977D85045'''
+                                             else 'NULL'
+                                             end 
+                                             || '
+           ,[DescFaskh] = ''''','
+           ,Created = ''2026-08-09''
+           ,ConvertID = ''' || cast(b.T805_NO as varchar(30)) || '''
+           ,CreatedBy = ''00000000-0000-0000-0000-000000000000''
+           ,CreatedByIP = ''DATA CONVERT''
+           ,LastModified = ''2026-08-09''
+           ,LastModifiedBy = ''00000000-0000-0000-0000-000000000000''
+           ,LastModifiedByIP = ''DATA CONVERT''
+           ,Deleted = NULL
+           ,DeletedBy = NULL
+           ,DeletedByIP = NULL
+           ,IsDelete = 0
+           ,[PGarardadGUID] = NULL
+           ,[UcDoneStatusGUID] = NULL
+           ,[WFStatusActionKey] = 3
+           ,[WFStatusName] = N''تایید و عقد قرارداد''
+           ,[ShomareDarkhast] = ''' || A.T805_NO || '''
+           ,[DateFaskh] = NULL
+           ,[DoTarafehHamkar] = 0
+           ,[NahvePakhshGUID] = (select guid from nahvePakhsh where convertid = ''' || b.T1461_CODE || ''')
+           ,[TakhfifRyali] = 0
+           ,[VazyatHamkarGUID] = ' || case when A.DOTAREFEH = 1 then 'NULL'
+                                           when b.T301_HEAD is null then '''228EDA28-A57F-40A3-B1C5-F6060FF91B98'''
+                                           else 'NULL' end || '                                           
+           ,[DarsadEzafePakhsh] = 0
+           ,[MalyatBudge] = ' || case when b.T805_DARSAD_MALIAT is null then 'NULL' else cast(b.T805_DARSAD_MALIAT as varchar(20)) end || '
+           ,[GarardadFileGdocGUID] = NULL
+           ,[CreateOrglocationGUID] = NULL
+           ,[Mablagh_Tashvigi] = 0
+           ,[AvalinChekDate] = ASD_IdentityServer.dbo.ShamsitoMiladi(''' || (select C.T301_FIRST_HOZOOR as n from z.NENT_301 C where C.t301_head = b.T802_COde and rowNUM <= 1) || ''')
+           ,[DarsadPishPardakht] = ' || cast (b.T805_RATE_PISH as varchar(20)) || '
+           ,[PardakhtModelChekGuid] = ''CB1BE3D6-3905-477B-8829-4C0AED497348''
+           ,[TedadAgsat] = ' || b.T805_AGHSAT || '
+           ,[ModdatGarardad] = DateDiff(month, ASD_IdentityServer.dbo.ShamsitoMiladi(''' || b.T805_AZ ||'''), ASD_IdentityServer.dbo.ShamsitoMiladi(''' || b.T805_TA || '''))
+           ,[DarsadKarmozd] = ' || case when b.T102071 is null then 'NULL' else cast(b.T102071 as varchar(20)) end || '
+           ,[Rd_Mablagh_Tashvigi] = NULL
+           ,[Rd_Sanieh_Tashvigi] = NULL
+           ,[Rd_Tedad_Tashvigi] = NULL
+           ,[Tv_Sanieh_Tashvigi] = NULL
+           ,[Tv_Tedad_Tashvigi] = NULL
+           ,[WFDesc] = '''''
+from NENt_805 b
+JOIN NENt_805_m A on A.t805_serr  = b.t805_ser

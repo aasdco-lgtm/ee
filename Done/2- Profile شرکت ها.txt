@@ -1,0 +1,87 @@
+select 
+
+N'INSERT INTO [dbo].[Profile]
+           ([GUID]
+           ,[OrglocationGUID]
+           ,[LocationOstanGUID]
+           ,[LocationGUID]
+           ,[ShomarehParvaneh]
+           ,[ShomarehAgahi]
+           ,[ShomarehSabt]
+           ,[SabtDateSherkat]
+           ,[ShenasehMelli]
+           ,[CodeMelli]
+           ,[CodeEgtesadi]
+           ,[Mobile]
+           ,[OrglocationGroupGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete]
+           ,[Hogogi]
+           ,[MahyatSh_PazireshInfoGuid]
+           ,[Mellyat_PazireshInfoGuid])
+           select 
+           [GUID] = newid()
+           ,[OrglocationGUID] = (Select guid from orglocation where convertid = ' || cast(T301_p_CD as varchar(20)) || ')
+           ,[LocationOstanGUID] = NULL
+           ,[LocationGUID] = NULL
+           ,[ShomarehParvaneh] = ''''
+           ,[ShomarehAgahi] = ''''
+           ,[ShomarehSabt] = ''' || cast(T301_ID_NO as varchar(20))  || '''
+           ,[SabtDateSherkat] = ' || case when T301_B_DATE is null then 'NULL' else 'dbo.ShamsitoMiladi(''' || cast(T301_B_DATE as varchar(20)) || ''')' end || '
+           ,[ShenasehMelli] = ''' || t301_N_CD || '''
+           ,[CodeMelli] = ''' || case when t301_type = 1 then '' else t301_N_CD end || '''
+           ,[CodeEgtesadi] = ' || case when T301_CODE_EGHTESADI is null then '''''' else cast(T301_CODE_EGHTESADI as varchar(20)) end || '
+           ,[Mobile] = ''''
+           ,[OrglocationGroupGUID] = ' ||
+           case when substr(cast(t301_head as varchar(20)),1, 4) = '-303' then 'NULL'
+           else 
+           case when t301_group = 1 then '''10B4C791-FAE6-4735-9F67-C501D7EB93CF'''
+           when t301_group = 2 then '''A78F4E9A-FF84-4745-984C-BF204AD7DB45'''
+           when t301_group = 3 then '''EEA585D9-92A0-4482-ABEB-B5AF7C17EC63'''
+           when t301_group = 4 then '''4EA9B075-5F79-42DB-B83A-09826A59E610'''
+           when t301_group = 5 then '''66D269FC-9000-4E1B-AE34-10E11645068B'''
+           when t301_group = 6 then '''E2A172FF-8F06-4DF2-B272-CFFFA19F326E'''
+           when t301_group = 7 then '''C5A3B5E5-E35C-4333-AC57-614CD9E8E9A6'''
+           when t301_group is null then 'NULL'
+           end
+           end
+           || '
+          ,Created = ''2026-08-09''
+           ,ConvertID = ' || cast(T301_p_CD as varchar(20))
+           || ',CreatedBy = ''00000000-0000-0000-0000-000000000000''
+           ,CreatedByIP = ''DATA CONVERT''
+           ,LastModified = ''2026-08-09''
+           ,LastModifiedBy = ''00000000-0000-0000-0000-000000000000''
+           ,LastModifiedByIP = ''DATA CONVERT''
+           ,Deleted = NULL
+           ,DeletedBy = NULL
+           ,DeletedByIP = NULL
+           ,IsDelete = 0
+           ,[Hogogi] = 1
+           ,[MahyatSh_PazireshInfoGuid] = ' || 
+           case 
+                when T301_SEX = 1 then 'NULL' 
+                when T301_SEX = 2 then 'NULL'
+                when T301_R_P = 1 or T301_R_P = 2 or T301_SEX = 3 then '''3A9BF76D-0DC5-4852-8857-1B076AD11D8A'''
+                when T301_R_P = 3 or T301_SEX = 6 then '''98B95FB7-2E0E-4EE3-A2F2-F6896949736B'''
+                else 'NULL'
+           end || '
+           ,[Mellyat_PazireshInfoGuid] = '''  || case when T301_NATION = 0 then 'F58E38EE-5DE1-414B-96E0-B725255D75FA' else '82D9185F-0CB1-4742-91DE-03FB8497F3AD' end
+           || ''''
+           
+from z.NENT_301
+where substr(cast(t301_head as varchar(20)),1, 4) = '-303' or  substr(cast(t301_head as varchar(20)),1, 4) = '-302'
+--order by t301_head
+
+
+
+--' || case when t301_type = 1 then '1' else '0' end || '

@@ -1,0 +1,36 @@
+select 
+
+'INSERT INTO [dbo].[AgahiBoxModel]
+           ([GUID]
+           ,[AgahiBoxGUID]
+           ,[AgahiModelGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+     (
+     newid()
+           ,(select guid from AgahiBox where convertid = ''' || SOX_SER || ''')
+           ,(select guid from AgahiModel where convertid = ''' || T1451_SER || ''')
+           ,''2026-08-09''
+, ''' || cast(SOX_SER as varchar(30)) || '''
+, ''00000000-0000-0000-0000-000000000000''
+, ''DATA CONVERT''
+, ''2026-08-09''
+, ''00000000-0000-0000-0000-000000000000''
+, ''DATA CONVERT''
+, NULL, NULL, NULL, 0
+     )'
+from p041.ENT_1517
+
+
+--select * from p041.ENT_1517
+--select * from p041.ent_1451

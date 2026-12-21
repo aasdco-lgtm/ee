@@ -1,0 +1,34 @@
+select 
+'
+INSERT INTO [dbo].[NahvePakhshResaneh]
+           ([GUID]
+           ,[ResanehGUID]
+           ,[NahvePakhshGUID]
+           ,[Created]
+           ,[ConvertID]
+           ,[CreatedBy]
+           ,[CreatedByIP]
+           ,[LastModified]
+           ,[LastModifiedBy]
+           ,[LastModifiedByIP]
+           ,[Deleted]
+           ,[DeletedBy]
+           ,[DeletedByIP]
+           ,[IsDelete])
+     VALUES
+           (newid()
+           ,(select GUID from Resaneh where convertid = ''' || T1427_Code || ''')
+           ,(select guid from NahvePakhsh where ConvertID =  ''' || T1461_Code || ''')
+           , ''2026-08-31''
+           , ''''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , ''2026-08-31''
+           , ''00000000-0000-0000-0000-000000000000''
+           , ''DATA CONVERT''
+           , NULL
+           , NULL
+           , NULL
+           , 0)
+'
+ from p041.ENT_3293
